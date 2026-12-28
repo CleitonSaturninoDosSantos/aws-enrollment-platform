@@ -4,15 +4,17 @@
 
 [Cleiton Saturnino dos Santos](https://github.com/CleitonSaturninoDosSantos) · [Simulação interativa](https://cleitonsaturninodossantos.github.io/#kadmus) · [English](#english)
 
-## Como manter o portal disponível quando uma campanha atrai muitos alunos ao mesmo tempo?
+## O que acontece se a campanha funcionar e o portal de matrículas cair?
 
-No TCC do AWS re/Start, analisei como os picos de acesso durante as campanhas da Escola Tech Protagon poderiam interromper as inscrições. Meu foco foi entender o que a indisponibilidade significava para o aluno que tentava concluir a matrícula e para a escola que investia na divulgação.
+Foi a partir dessa pergunta que apresentei o problema da Escola Tech Protagon no TCC do **AWS re/Start, Inteligência Artificial e No Code**, da Escola da Nuvem, em 2026. Trabalhei com a equipe Kadmus em um estudo de caso sobre uma instituição de ensino cuja infraestrutura local tinha dificuldade para absorver picos de acesso.
 
-### Minha contribuição
+### Minha parte no projeto
 
-Apresentei o problema de negócio e expliquei o impacto das falhas na jornada do aluno. Com a equipe Kadmus, participei da proposta de arquitetura e da estimativa de custos. Nosso trabalho foi um estudo acadêmico, sem implantação em produção.
+Analisei o problema do ponto de vista da escola e do aluno. A escola já havia investido para atrair interessados. Se o formulário parasse de responder no momento do envio, o aluno poderia desistir justamente na última etapa. Por isso, eu avaliaria o sucesso da campanha também pelas matrículas concluídas.
 
-### Como desenhamos a arquitetura
+### O que propusemos em equipe
+
+Participei do desenho de uma arquitetura na AWS. Nosso objetivo era manter o portal disponível durante as campanhas e reduzir a capacidade quando a demanda diminuísse.
 
 ```mermaid
 flowchart LR
@@ -25,11 +27,15 @@ flowchart LR
  D --> F
 ```
 
-Propusemos distribuir a aplicação entre duas zonas de disponibilidade e ajustar a capacidade de **2 a 6 instâncias EC2**. Para reduzir o impacto de uma falha no banco, incluímos o RDS MySQL Multi-AZ. Para os arquivos, escolhemos o Amazon S3.
+- **Rede e aplicação.** Propusemos uma Amazon VPC com sub-redes públicas e privadas em duas zonas. O Application Load Balancer distribuiria o tráfego entre instâncias EC2. Definimos uma faixa de **2 a 6 instâncias** no Auto Scaling.
+- **Matrículas e documentos.** Incluímos o RDS MySQL Multi-AZ para a continuidade do banco, o S3 para os arquivos e o Amazon Textract para extrair informações de documentos.
+- **Operação.** Previmos o acompanhamento de métricas no CloudWatch e notificações pelo SNS.
 
-### Como eu validaria
+### Quanto estimamos e como eu avaliaria a solução
 
-Eu acompanharia o tempo de resposta e a proporção de matrículas concluídas. Se a aplicação chegasse a seis instâncias e continuasse lenta, compararia a latência do balanceador com a carga e as conexões do banco antes de recomendar mais servidores.
+Com o AWS Pricing Calculator, chegamos a **US$ 376,56 por mês** para o cenário do TCC. Esse valor é uma estimativa acadêmica. Não houve cobrança de produção medida neste estudo.
+
+Eu compararia o tempo de resposta com a proporção de matrículas concluídas. Se o portal continuasse lento com seis instâncias, investigaria as conexões e a carga do banco antes de aumentar o limite. Na simulação do portfólio, mostro como interpretar os limites de capacidade.
 
 [Explorar três cenários com dados simulados](https://cleitonsaturninodossantos.github.io/#kadmus) · [Código da demonstração](https://github.com/CleitonSaturninoDosSantos/cleitonsaturninodossantos.github.io/blob/main/index.html)
 
@@ -37,6 +43,6 @@ Eu acompanharia o tempo de resposta e a proporção de matrículas concluídas. 
 
 **Enrollment portal · Team capstone**
 
-I analyzed how downtime could interrupt enrollment and presented the business impact. With the Kadmus team, I helped design a two-zone AWS architecture using EC2 Auto Scaling and RDS Multi-AZ. In this academic study, I would track both response times and completed enrollments.
+At Escola da Nuvem, I presented the enrollment problem for the Kadmus team's AWS re/Start capstone. I traced the impact of downtime from the campaign to the final form submission. We proposed a two-zone AWS architecture with EC2 Auto Scaling and RDS Multi-AZ. Our USD 376.56 monthly figure was a classroom estimate from AWS Pricing Calculator. We did not measure production costs.
 
 [Try the interactive example](https://cleitonsaturninodossantos.github.io/?lang=en#kadmus) · [All five projects](https://github.com/CleitonSaturninoDosSantos) · [LinkedIn](https://www.linkedin.com/in/cleitonsaturnino/)
