@@ -6,13 +6,13 @@
 
 ## Como manter o portal disponível quando uma campanha atrai muitos alunos ao mesmo tempo?
 
-No estudo de caso da Escola Tech Protagon, a infraestrutura local tinha dificuldade para absorver picos de acesso. Para o candidato, uma página indisponível interrompe a matrícula. Para a instituição, fica difícil converter o investimento em divulgação em inscrições concluídas.
+No TCC do AWS re/Start, analisei como os picos de acesso durante as campanhas da Escola Tech Protagon poderiam interromper as inscrições. Meu foco foi entender o que a indisponibilidade significava para o aluno que tentava concluir a matrícula e para a escola que investia na divulgação.
 
 ### Minha contribuição
 
-Analisei o problema de negócio e apresentei o impacto da indisponibilidade na jornada de matrícula. Com a equipe Kadmus, participei da elaboração de uma proposta de arquitetura e estimativa de custos. O trabalho foi acadêmico e não incluiu uma implantação em produção.
+Apresentei o problema de negócio e expliquei o impacto das falhas na jornada do aluno. Com a equipe Kadmus, participei da proposta de arquitetura e da estimativa de custos. Nosso trabalho foi um estudo acadêmico, sem implantação em produção.
 
-### Como a solução funciona
+### Como desenhamos a arquitetura
 
 ```mermaid
 flowchart LR
@@ -25,11 +25,11 @@ flowchart LR
  D --> F
 ```
 
-A equipe propôs distribuir a aplicação em duas zonas e ajustar a capacidade de **2 a 6 instâncias**. O RDS Multi-AZ atende à necessidade de continuidade do banco. Arquivos ficam no S3. O limite de seis instâncias exige acompanhar a demanda durante a campanha.
+Propusemos distribuir a aplicação entre duas zonas de disponibilidade e ajustar a capacidade de **2 a 6 instâncias EC2**. Para reduzir o impacto de uma falha no banco, incluímos o RDS MySQL Multi-AZ. Para os arquivos, escolhemos o Amazon S3.
 
 ### Como eu validaria
 
-Se aumentar a quantidade de servidores não reduzir a espera, eu compararia a latência do balanceador com as conexões e a carga do banco. Também acompanharia o percentual de matrículas concluídas. Uma página que carrega pode esconder uma falha no envio final.
+Eu acompanharia o tempo de resposta e a proporção de matrículas concluídas. Se a aplicação chegasse a seis instâncias e continuasse lenta, compararia a latência do balanceador com a carga e as conexões do banco antes de recomendar mais servidores.
 
 [Explorar três cenários com dados simulados](https://cleitonsaturninodossantos.github.io/#kadmus) · [Código da demonstração](https://github.com/CleitonSaturninoDosSantos/cleitonsaturninodossantos.github.io/blob/main/index.html)
 
@@ -37,6 +37,6 @@ Se aumentar a quantidade de servidores não reduzir a espera, eu compararia a la
 
 **Enrollment portal · Team capstone**
 
-I presented the impact of downtime on prospective students and helped the Kadmus team design a two-zone AWS architecture. The proposal uses load balancing, EC2 Auto Scaling and RDS Multi-AZ. It was an academic design. The interactive example explores capacity limits.
+I analyzed how downtime could interrupt enrollment and presented the business impact. With the Kadmus team, I helped design a two-zone AWS architecture using EC2 Auto Scaling and RDS Multi-AZ. In this academic study, I would track both response times and completed enrollments.
 
 [Try the interactive example](https://cleitonsaturninodossantos.github.io/?lang=en#kadmus) · [All five projects](https://github.com/CleitonSaturninoDosSantos) · [LinkedIn](https://www.linkedin.com/in/cleitonsaturnino/)
