@@ -46,3 +46,10 @@ Eu compararia o tempo de resposta com a proporção de matrículas concluídas. 
 At Escola da Nuvem, I presented the enrollment problem for the Kadmus team's AWS re/Start capstone. I traced the impact of downtime from the campaign to the final form submission. We proposed a two-zone AWS architecture with EC2 Auto Scaling and RDS Multi-AZ. Our USD 376.56 monthly figure was a classroom estimate from AWS Pricing Calculator. We did not measure production costs.
 
 [Try the interactive example](https://cleitonsaturninodossantos.github.io/?lang=en#kadmus) · [All five projects](https://github.com/CleitonSaturninoDosSantos) · [LinkedIn](https://www.linkedin.com/in/cleitonsaturnino/)
+
+## Documentação técnica
+
+- [Arquitetura proposta](docs/architecture.md) — VPC, ALB, Auto Scaling, RDS Multi-AZ, Cognito, IAM, S3, Textract e operação.
+- [Plano de validação](docs/validation-plan.md) — critérios para identidade, menor privilégio, disponibilidade, escala, banco e documentos.
+
+**Maturidade:** proposta acadêmica em equipe. Não há infraestrutura provisionada nem aplicação executável neste repositório.
