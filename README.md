@@ -1,4 +1,7 @@
-# Portal de matrículas na AWS · Meu TCC com a equipe Kadmus
+[![Portal de matrículas na AWS · Cleiton Saturnino](capa.svg)](https://cleitonsaturninodossantos.github.io/#kadmus)
+
+# Meu TCC com a equipe Kadmus · Portal de matrículas na AWS
+
 
 [Minha simulação](https://cleitonsaturninodossantos.github.io/#kadmus) · [Arquitetura](docs/architecture.md) · [Meu perfil](https://github.com/CleitonSaturninoDosSantos) · [English](#english)
 
@@ -46,3 +49,7 @@ Apresentamos uma proposta acadêmica de arquitetura e uma estimativa de **US$ 37
 ## English
 
 I presented the business problem for the Kadmus team's AWS re/Start capstone at Escola da Nuvem. I followed the student's journey from an ad to the final enrollment form and helped design a two-zone AWS architecture. We proposed EC2 Auto Scaling and RDS Multi-AZ. Our USD 376.56 monthly figure was a classroom estimate. In [my demo](https://cleitonsaturninodossantos.github.io/?lang=en#kadmus), I explain the capacity limits we chose.
+
+---
+
+[← AWS Cloud Labs](https://github.com/CleitonSaturninoDosSantos/aws-cloud-labs) · [Meu perfil](https://github.com/CleitonSaturninoDosSantos) · [CRM de Carreira →](https://github.com/CleitonSaturninoDosSantos/career-crm-automation)
