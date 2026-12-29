@@ -1,55 +1,48 @@
-# Portal de matrículas na AWS
+# Portal de matrículas na AWS · Meu TCC com a equipe Kadmus
 
-**TCC em equipe · AWS re/Start · Escola da Nuvem**
+[Minha simulação](https://cleitonsaturninodossantos.github.io/#kadmus) · [Arquitetura](docs/architecture.md) · [Meu perfil](https://github.com/CleitonSaturninoDosSantos) · [English](#english)
 
-[Cleiton Saturnino dos Santos](https://github.com/CleitonSaturninoDosSantos) · [Simulação interativa](https://cleitonsaturninodossantos.github.io/#kadmus) · [English](#english)
+**Se a campanha trouxer muitos alunos e a página travar na hora de confirmar a matrícula, o que a escola ganhou com os acessos?**
 
-## O que acontece se a campanha funcionar e o portal de matrículas cair?
+Foi assim que encarei minha parte no TCC de AWS re/Start, Inteligência Artificial e No Code, na **Escola da Nuvem**, em 2026. Trabalhei com a equipe Kadmus no caso da Escola Tech Protagon. No cenário que recebemos, a escola hospedava o site em um servidor local e esperava picos de acesso durante as campanhas de matrícula.
 
-Foi a partir dessa pergunta que apresentei o problema da Escola Tech Protagon no TCC do **AWS re/Start, Inteligência Artificial e No Code**, da Escola da Nuvem, em 2026. Trabalhei com a equipe Kadmus em um estudo de caso sobre uma instituição de ensino cuja infraestrutura local tinha dificuldade para absorver picos de acesso.
+## O que apresentei
 
-### Minha parte no projeto
+Fiquei responsável por apresentar **o negócio e o problema**. Parti do caminho de quem viu o anúncio, entrou no site, preencheu o formulário e tentou enviá-lo. A escola já tinha investido para trazer esse aluno até ali. Para mim, perder a matrícula no último passo era o risco mais importante a discutir.
 
-Analisei o problema do ponto de vista da escola e do aluno. A escola já havia investido para atrair interessados. Se o formulário parasse de responder no momento do envio, o aluno poderia desistir justamente na última etapa. Por isso, eu avaliaria o sucesso da campanha também pelas matrículas concluídas.
+Levei essa preocupação para o desenho da solução com a equipe. Precisávamos suportar o pico, preservar as informações do aluno e reduzir a quantidade de servidores depois da campanha.
 
-### O que propusemos em equipe
+## Como desenhamos a solução
 
-Participei do desenho de uma arquitetura na AWS. Nosso objetivo era manter o portal disponível durante as campanhas e reduzir a capacidade quando a demanda diminuísse.
-
-```mermaid
-flowchart LR
+~~~mermaid
+flowchart TD
  A[Aluno] --> B[Application Load Balancer]
- B --> C[EC2 na zona A]
- B --> D[EC2 na zona B]
+ B --> C[EC2 privada na zona A]
+ B --> D[EC2 privada na zona B]
  C --> E[(RDS MySQL Multi-AZ)]
  D --> E
- C --> F[Amazon S3]
+ C --> F[S3 para documentos]
  D --> F
-```
+ F --> G[Textract]
+~~~
 
-- **Rede e aplicação.** Propusemos uma Amazon VPC com sub-redes públicas e privadas em duas zonas. O Application Load Balancer distribuiria o tráfego entre instâncias EC2. Definimos uma faixa de **2 a 6 instâncias** no Auto Scaling.
-- **Matrículas e documentos.** Incluímos o RDS MySQL Multi-AZ para a continuidade do banco, o S3 para os arquivos e o Amazon Textract para extrair informações de documentos.
-- **Operação.** Previmos o acompanhamento de métricas no CloudWatch e notificações pelo SNS.
+- Para a entrada do site, propusemos Route 53, CloudFront e AWS WAF. Distribuímos a camada web em uma VPC com sub-redes públicas e privadas em duas zonas de disponibilidade.
+- Escolhemos o Application Load Balancer e um grupo de Auto Scaling de **2 a 6 instâncias EC2 t3.micro**. Assim poderíamos aumentar a capacidade durante as inscrições e voltar ao mínimo depois.
+- Para as matrículas, propusemos RDS MySQL Multi-AZ. Para os arquivos, separamos o armazenamento no S3 da extração de informações com Textract.
+- No desenho de acesso, distinguimos o login no portal com Cognito das permissões administrativas na AWS com IAM. Incluímos métricas no CloudWatch e alertas via SNS.
 
-### Quanto estimamos e como eu avaliaria a solução
+## Que decisão eu tomaria no pico
 
-Com o AWS Pricing Calculator, chegamos a **US$ 376,56 por mês** para o cenário do TCC. Esse valor é uma estimativa acadêmica. Não houve cobrança de produção medida neste estudo.
+Na [demonstração](https://cleitonsaturninodossantos.github.io/#kadmus), comparo três valores de capacidade desejada. Com 1, fico abaixo do mínimo. Com 4, fico dentro da faixa. Com 7, ultrapasso o máximo definido. Esse exercício me permite explicar os limites da configuração. Para descobrir quantos alunos o portal atenderia, eu precisaria de um teste de carga.
 
-Eu compararia o tempo de resposta com a proporção de matrículas concluídas. Se o portal continuasse lento com seis instâncias, investigaria as conexões e a carga do banco antes de aumentar o limite. Na simulação do portfólio, mostro como interpretar os limites de capacidade.
+Eu acompanharia o tempo de resposta e a proporção de formulários concluídos. Se a aplicação chegasse a seis instâncias e os envios continuassem lentos, conferiria as conexões e a carga do banco antes de sugerir mais servidores.
 
-[Explorar três cenários com dados simulados](https://cleitonsaturninodossantos.github.io/#kadmus) · [Código da demonstração](https://github.com/CleitonSaturninoDosSantos/cleitonsaturninodossantos.github.io/blob/main/index.html)
+## O que entregamos
+
+Apresentamos uma proposta acadêmica de arquitetura e uma estimativa de **US$ 376,56 por mês** no AWS Pricing Calculator para o cenário da Virgínia do Norte. Desse total, US$ 285,07 correspondiam ao RDS. Por isso eu começaria a revisão de custos pelas premissas do banco. Esses números pertencem ao exercício de 2026. Não medi despesas de produção nem publiquei uma aplicação da escola neste repositório.
+
+[Plano de validação](docs/validation-plan.md) · [Código da simulação](https://github.com/CleitonSaturninoDosSantos/cleitonsaturninodossantos.github.io/blob/main/index.html) · [LinkedIn](https://www.linkedin.com/in/cleitonsaturnino/)
 
 ## English
 
-**Enrollment portal · Team capstone**
-
-At Escola da Nuvem, I presented the enrollment problem for the Kadmus team's AWS re/Start capstone. I traced the impact of downtime from the campaign to the final form submission. We proposed a two-zone AWS architecture with EC2 Auto Scaling and RDS Multi-AZ. Our USD 376.56 monthly figure was a classroom estimate from AWS Pricing Calculator. We did not measure production costs.
-
-[Try the interactive example](https://cleitonsaturninodossantos.github.io/?lang=en#kadmus) · [All five projects](https://github.com/CleitonSaturninoDosSantos) · [LinkedIn](https://www.linkedin.com/in/cleitonsaturnino/)
-
-## Documentação técnica
-
-- [Arquitetura proposta](docs/architecture.md) — VPC, ALB, Auto Scaling, RDS Multi-AZ, Cognito, IAM, S3, Textract e operação.
-- [Plano de validação](docs/validation-plan.md) — critérios para identidade, menor privilégio, disponibilidade, escala, banco e documentos.
-
-**Maturidade:** proposta acadêmica em equipe. Não há infraestrutura provisionada nem aplicação executável neste repositório.
+I presented the business problem for the Kadmus team's AWS re/Start capstone at Escola da Nuvem. I followed the student's journey from an ad to the final enrollment form and helped design a two-zone AWS architecture. We proposed EC2 Auto Scaling and RDS Multi-AZ. Our USD 376.56 monthly figure was a classroom estimate. In [my demo](https://cleitonsaturninodossantos.github.io/?lang=en#kadmus), I explain the capacity limits we chose.
