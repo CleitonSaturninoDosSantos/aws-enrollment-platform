@@ -46,6 +46,12 @@ Apresentamos uma proposta acadêmica de arquitetura e uma estimativa de **US$ 37
 
 [Plano de validação](docs/validation-plan.md) · [Código da simulação](https://github.com/CleitonSaturninoDosSantos/cleitonsaturninodossantos.github.io/blob/main/index.html) · [LinkedIn](https://www.linkedin.com/in/cleitonsaturnino/)
 
+### Quando o custo do banco faria sentido?
+
+O RDS representa **75,7%** do orçamento mensal estimado (285,07 ÷ 376,56). O requisito que justificaria a redundância seria retomar as matrículas após uma falha de zona sem esperar pela restauração manual de um backup. Antes de aprovar a proposta, eu perguntaria à escola quanto tempo o portal pode ficar indisponível e quantas inscrições confirmadas ela admite perder.
+
+Eu compararia uma configuração Single-AZ com a Multi-AZ usando a mesma carga de pico. Mediria o tempo até a primeira matrícula concluída após a falha e conciliaria os protocolos já confirmados com os registros no banco. Também revisaria classe, armazenamento e custo incremental da redundância. Os US$ 285,07 incluem o banco inteiro. Ainda não medi a recuperação nem estimei o preço da alternativa.
+
 ## English
 
 I presented the business problem for the Kadmus team's AWS re/Start capstone at Escola da Nuvem. I followed the student's journey from an ad to the final enrollment form and helped design a two-zone AWS architecture. We proposed EC2 Auto Scaling and RDS Multi-AZ. Our USD 376.56 monthly figure was a classroom estimate. In [my demo](https://cleitonsaturninodossantos.github.io/?lang=en#kadmus), I explain the capacity limits we chose.
